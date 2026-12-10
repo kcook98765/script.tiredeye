@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img"><title>TiredEye icon: an eye inside a magnifying glass</title>
+<defs>
+ <linearGradient id="night" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#101329"/><stop offset="1" stop-color="#24234e"/>
+ </linearGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#6e50bd" stop-opacity=".46"/><stop offset="1" stop-color="#6e50bd" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+
+ <rect width="512" height="512" fill="url(#night)"/>
+ <circle cx="290" cy="230" r="280" fill="url(#glow)"/>
+ <rect x="26" y="26" width="460" height="460" rx="76" fill="none" stroke="#8c7fc8" stroke-opacity=".27" stroke-width="2"/>
+ <path d="M 399,112 Q 401,92 409,90 Q 411,102 429,111 Q 413,114 408,132 Q 405,116 399,112 Z" fill="#87edd5"/>
+
+<path d="M 326,326 L 397,400" stroke="#b7a6ff" stroke-width="43" stroke-linecap="round"/>
+<path d="M 334,333 L 397,400" stroke="#f2edff" stroke-width="11" stroke-linecap="round" opacity=".65"/>
+<circle cx="229" cy="226" r="137" fill="#191a42" stroke="#b7a6ff" stroke-width="24"/>
+<circle cx="229" cy="226" r="116" fill="none" stroke="#786bae" stroke-width="2"/>
+<!-- Rounded, relaxed upper lid and a pupil framed by the glass. -->
+<path d="M 136,237 Q 224,144 322,237 Q 230,308 136,237 Z" fill="#f7f4ff"/>
+<path d="M 136,237 Q 224,144 322,237" fill="none" stroke="#f7f4ff" stroke-width="7" stroke-linecap="round"/>
+<circle cx="229" cy="231" r="38" fill="#87edd5"/>
+<circle cx="229" cy="231" r="23" fill="#18223d"/>
+<circle cx="240" cy="219" r="8" fill="#fff"/>
+<path d="M 174,292 Q 230,319 284,291" fill="none" stroke="#635791" stroke-width="6" stroke-linecap="round"/>
+</svg>

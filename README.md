@@ -1,0 +1,38 @@
+# TiredEye for Kodi
+
+**Give your eyes a break.** TiredEye makes browsing Kodi more comfortable by showing a large-print card for the highlighted item. It gets out of the way while you navigate and returns when you pause, so you can read titles, plots and other details from across the room.
+
+This is an **Alpha** accessibility utility, not a screen magnifier. It enlarges the text Kodi provides, not the whole interface. It doesn’t replace your skin, change library data, remap remote buttons, or require Kodi Lab or AI.
+
+## Install and use
+
+1. For private Alpha testing, get the reviewed `script.tiredeye-0.1.0.zip` test package and leave it zipped. Once public publication is approved, the standalone ZIP will be in [Releases](https://github.com/kcook98765/script.tiredeye/releases).
+2. In Kodi, open **Add-ons → Install from zip file**. Select the package and let Kodi resolve its Python Imaging Library dependency. If Unknown sources is off, enable it only if you trust the ZIP, then turn it back off if you prefer.
+3. Open Movies, TV shows, or Music. Move to an item and pause. The small magnifier expands into a reading card after two seconds by default. No extra remote buttons are needed.
+4. To switch the lens off or back on, run **Program add-ons → TiredEye**. For permanent control, use **Configure → Enable TiredEye**. If you still have **Focus Lens (Test)** running, toggle that prototype off to avoid two overlays. This is a separate add-on ID and does not replace or import the prototype.
+
+## Configure
+
+From Kodi’s add-on information screen, choose **Configure**:
+
+- **Expand after inactivity** sets the pause before opening (1–5 seconds).
+- **Minimize the lens while navigating** makes the icon replace the card when you move. Turn it off if you prefer the card to stay expanded as selections change.
+- **Auto-minimize after reading** is off by default. Choose 5–30 seconds if you want the card to close and stay closed until your next input and pause.
+- **Overlay corner** keeps both the card and icon in your preferred corner. **Default (by view)** does not automatically avoid other on-screen content.
+- **Text size** and the separate list and information scrolling speeds help you find a comfortable reading pace. Diagnostic event logging is optional and never logs media titles, plots or paths.
+
+## What it can show
+
+Movies and TV shows can show title, year and plot when Kodi supplies them. An episode can also show its series name and a number such as **S01E03**. Music can show title, artist and album, and other native lists can use a description or enlarge the selected label. Missing data is omitted rather than inferred.
+
+## Compatibility and troubleshooting
+
+The initial test target is Kodi **21.3 Omega**. See the [compatibility and test notes](docs/alpha-readiness.md) for specific skin and platform results. Third-party widgets and some skin-specific dialogs may not expose the text or focus information TiredEye needs. In those views the card may be absent. It hides during video playback and screensavers. It does not guarantee it can avoid covering every part of every skin. Try a different fixed corner if the overlay covers what you need.
+
+No card? Check **Configure → Enable TiredEye**, browse to a movie in Kodi’s own library rather than a custom widget, then pause. If the icon never expands, check the inactivity and timeout settings and move to a different item. For an install dependency error, make sure **Kodi Add-on repository** is enabled so Kodi can resolve `script.module.pil`. Disable or uninstall only TiredEye to stop its service; no library changes need to be undone.
+
+## Privacy, feedback, and license
+
+TiredEye works locally, with no telemetry or external service. Kodi may fetch the separately packaged imaging dependency during installation. Please [report issues](https://github.com/kcook98765/script.tiredeye/issues) with the Kodi version, device type, skin/version, affected view and steps. Use sample titles in screenshots and redact private file paths. Alpha testers should expect some custom views to be unsupported.
+
+TiredEye code and original art are [MIT-licensed](LICENSE). The separately licensed bundled DejaVu font retains its [license and notices](script.tiredeye/resources/fonts/LICENSE.txt).

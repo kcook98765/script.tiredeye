@@ -1,0 +1,13 @@
+<settings>
+ <category label="32000">
+  <setting id="lens_enabled" label="32032" type="bool" default="true"/>
+  <setting id="text_size" label="32008" type="enum" lvalues="32009|32010|32011|32012" default="0"/>
+  <setting id="list_speed" label="32001" type="enum" lvalues="32003|32004|32005|32006" default="2"/>
+  <setting id="info_speed" label="32002" type="enum" lvalues="32003|32004|32005|32006" default="3"/>
+  <setting id="settle_before_reading" label="32013" type="bool" default="true"/>
+  <setting id="settle_delay" label="32014" type="enum" lvalues="32015|32016|32017|32018|32019" default="1"/>
+  <setting id="display_timeout" label="32020" type="enum" lvalues="32003|32019|32021|32022|32023|32024|32025" default="0"/>
+  <setting id="overlay_corner" label="32026" type="enum" lvalues="32027|32028|32029|32030|32031" default="0"/>
+  <setting id="verbose" label="32033" type="bool" default="false"/>
+ </category>
+</settings>

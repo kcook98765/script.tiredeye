@@ -1,0 +1,140 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Plot scrolling"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Movie list scroll speed"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Movie Info scroll speed"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Slow"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Normal"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Fast"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Toggle Focus Lens"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Lens text size"
+msgstr ""
+
+msgctxt "#32009"
+msgid "100% (Default)"
+msgstr ""
+
+msgctxt "#32010"
+msgid "125%"
+msgstr ""
+
+msgctxt "#32011"
+msgid "150%"
+msgstr ""
+
+msgctxt "#32012"
+msgid "175%"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Minimize the lens while navigating"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Expand after inactivity"
+msgstr ""
+
+msgctxt "#32015"
+msgid "1 second"
+msgstr ""
+
+msgctxt "#32016"
+msgid "2 seconds"
+msgstr ""
+
+msgctxt "#32017"
+msgid "3 seconds"
+msgstr ""
+
+msgctxt "#32018"
+msgid "4 seconds"
+msgstr ""
+
+msgctxt "#32019"
+msgid "5 seconds"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Auto-minimize after reading"
+msgstr ""
+
+msgctxt "#32021"
+msgid "10 seconds"
+msgstr ""
+
+msgctxt "#32022"
+msgid "15 seconds"
+msgstr ""
+
+msgctxt "#32023"
+msgid "20 seconds"
+msgstr ""
+
+msgctxt "#32024"
+msgid "25 seconds"
+msgstr ""
+
+msgctxt "#32025"
+msgid "30 seconds"
+msgstr ""
+
+msgctxt "#32026"
+msgid "Overlay corner"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Default (by view)"
+msgstr ""
+
+msgctxt "#32028"
+msgid "Top left"
+msgstr ""
+
+msgctxt "#32029"
+msgid "Top right"
+msgstr ""
+
+msgctxt "#32030"
+msgid "Bottom left"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Bottom right"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Enable TiredEye"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Log enable and disable events (no media details)"
+msgstr ""

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img"><title>TiredEye: Give your eyes a break.</title>
+<defs>
+ <linearGradient id="night" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#101329"/><stop offset="1" stop-color="#24234e"/>
+ </linearGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#6e50bd" stop-opacity=".46"/><stop offset="1" stop-color="#6e50bd" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+
+ <rect width="1920" height="1080" fill="url(#night)"/>
+ <ellipse cx="1510" cy="467" rx="670" ry="665" fill="url(#glow)"/>
+ <g fill="none" stroke="#9584dc" stroke-opacity=".17" stroke-width="2">
+  <circle cx="1431" cy="542" r="344"/><circle cx="1431" cy="542" r="415"/><circle cx="1431" cy="542" r="512"/>
+ </g>
+ <g stroke="#9584dc" stroke-opacity=".30" stroke-width="2">
+  <path d="M 84,135 V 88 H 131 M 1789,88 H 1836 V 135 M 84,945 V 992 H 131 M 1789,992 H 1836 V 945" fill="none"/>
+ </g>
+ <g transform="translate(1088 176) scale(1.43)">
+<path d="M 326,326 L 397,400" stroke="#b7a6ff" stroke-width="43" stroke-linecap="round"/>
+<path d="M 334,333 L 397,400" stroke="#f2edff" stroke-width="11" stroke-linecap="round" opacity=".65"/>
+<circle cx="229" cy="226" r="137" fill="#191a42" stroke="#b7a6ff" stroke-width="24"/>
+<circle cx="229" cy="226" r="116" fill="none" stroke="#786bae" stroke-width="2"/>
+<!-- Rounded, relaxed upper lid and a pupil framed by the glass. -->
+<path d="M 136,237 Q 224,144 322,237 Q 230,308 136,237 Z" fill="#f7f4ff"/>
+<path d="M 136,237 Q 224,144 322,237" fill="none" stroke="#f7f4ff" stroke-width="7" stroke-linecap="round"/>
+<circle cx="229" cy="231" r="38" fill="#87edd5"/>
+<circle cx="229" cy="231" r="23" fill="#18223d"/>
+<circle cx="240" cy="219" r="8" fill="#fff"/>
+<path d="M 174,292 Q 230,319 284,291" fill="none" stroke="#635791" stroke-width="6" stroke-linecap="round"/>
+</g>
+ <g font-family="DejaVu Sans,sans-serif">
+  <text x="150" y="434" font-size="29" font-weight="bold" letter-spacing="5" fill="#87edd5">LARGE-PRINT BROWSING</text>
+  <text x="141" y="568" font-size="140" font-weight="bold" letter-spacing="-6" fill="#f7f4ff">Tired<tspan fill="#b7a6ff">Eye</tspan></text>
+  <text x="150" y="646" font-size="49" fill="#eeebfd">Give your eyes a break.</text>
+  <path d="M 152,712 H 305" stroke="#87edd5" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</svg>
