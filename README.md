@@ -4,6 +4,22 @@
 
 This is an **Alpha** accessibility utility, not a screen magnifier. It enlarges the text Kodi provides, not the whole interface. It doesn’t replace your skin, change library data, remap remote buttons, or require Kodi Lab or AI.
 
+## Screenshots
+
+Captured from Kodi with a synthetic library.
+
+[![Estuary movie browsing](script.tiredeye/resources/screenshots/estuary-movies.jpg)](script.tiredeye/resources/screenshots/estuary-movies.jpg)
+
+[![TV episode details](script.tiredeye/resources/screenshots/tv-episode.jpg)](script.tiredeye/resources/screenshots/tv-episode.jpg)
+
+[![Music title fallback](script.tiredeye/resources/screenshots/music-title.jpg)](script.tiredeye/resources/screenshots/music-title.jpg)
+
+[![Small magnifier while moving](script.tiredeye/resources/screenshots/navigation-badge.jpg)](script.tiredeye/resources/screenshots/navigation-badge.jpg)
+
+[![Aura with the card placed at lower right](script.tiredeye/resources/screenshots/aura-movies.jpg)](script.tiredeye/resources/screenshots/aura-movies.jpg)
+
+[![TiredEye settings](script.tiredeye/resources/screenshots/settings.jpg)](script.tiredeye/resources/screenshots/settings.jpg)
+
 ## Install and use
 
 1. For private Alpha testing, get the reviewed `script.tiredeye-0.1.0.zip` test package and leave it zipped. Once public publication is approved, the standalone ZIP will be in [Releases](https://github.com/kcook98765/script.tiredeye/releases).
