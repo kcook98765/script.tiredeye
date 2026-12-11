@@ -31,7 +31,7 @@ def package(out):
     dst=out/f"{ADDON.name}-{manifest.attrib['version']}.zip"
     with ZipFile(dst,'w',compression=ZIP_DEFLATED) as z:
         for p in files:
-            entry=ZipInfo(p.relative_to(ADDON.parent).as_posix(), date_time=(2026,1,1,0,0,0))
+            entry=ZipInfo(p.relative_to(ADDON.parent).as_posix(), date_time=(1980,1,1,0,0,0))
             entry.compress_type=ZIP_DEFLATED
             entry.external_attr=0o100644<<16
             z.writestr(entry,p.read_bytes())
