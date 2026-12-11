@@ -10,7 +10,7 @@ from .policy import post_scroll_seconds
 
 FLAG="local.tiredeye.active"
 
-def run():
+def run(should_stop):
     owner=xbmcgui.Window(10000)
     mon=xbmc.Monitor()
     current=None;shown=None;badge=None;badge_window=None;badge_id=None
@@ -21,7 +21,7 @@ def run():
     try:
         while not mon.abortRequested():
             interval=.04 if current and current.animating else .08 if shown or badge else .12
-            if mon.waitForAbort(interval):break
+            if mon.waitForAbort(interval) or should_stop():break
             enabled=ADDON.getSettingBool('lens_enabled')
             if enabled and not owner.getProperty(FLAG):
                 if ADDON.getSettingBool('verbose'):xbmc.log('TiredEye enabled.',xbmc.LOGINFO)
@@ -76,8 +76,12 @@ def run():
     except Exception as exc:
         xbmc.log(f"TiredEye paused after {type(exc).__name__}; no media details were logged.",xbmc.LOGWARNING)
     finally:
+        # If Kodi is shutting down, its main loop may no longer service
+        # synchronous GUI messages. Kodi owns and destroys these windows.
+        # An ordinary add-on disable is detected separately by should_stop.
+        gui_running=not mon.abortRequested()
         try:
-            if current:current.close()
-            detach(badge_window,badge)
+            if current:current.close(detach_control=gui_running)
+            if gui_running:detach(badge_window,badge)
         finally:
-            owner.clearProperty(FLAG)
+            if gui_running:owner.clearProperty(FLAG)

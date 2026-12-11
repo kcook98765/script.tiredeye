@@ -12,7 +12,7 @@ def package(out):
     manifest=ET.parse(ADDON/'addon.xml').getroot()
     assert manifest.attrib['id']==ADDON.name
     assert {e.attrib['addon'] for e in manifest.findall('requires/import')}=={'xbmc.python','script.module.pil'}
-    expected={'addon.xml','default.py','service.py','icon.png','fanart.jpg','waiting.png','LICENSE.txt'}
+    expected={'addon.xml','default.py','service.py','renderer.py','icon.png','fanart.jpg','waiting.png','LICENSE.txt'}
     files=[]
     for p in sorted(ADDON.rglob('*')):
         if not p.is_file():continue
@@ -31,7 +31,7 @@ def package(out):
     dst=out/f"{ADDON.name}-{manifest.attrib['version']}.zip"
     with ZipFile(dst,'w',compression=ZIP_DEFLATED) as z:
         for p in files:
-            entry=ZipInfo(p.relative_to(ADDON.parent).as_posix(), date_time=(2026,1,1,0,0,0))
+            entry=ZipInfo(p.relative_to(ADDON.parent).as_posix(), date_time=(1980,1,1,0,0,0))
             entry.compress_type=ZIP_DEFLATED
             entry.external_attr=0o100644<<16
             z.writestr(entry,p.read_bytes())

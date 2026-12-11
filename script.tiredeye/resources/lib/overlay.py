@@ -145,9 +145,9 @@ class Panel:
                 if self.bottom_since is None:self.bottom_since=time.monotonic()
             else:
                 self.bottom_since=None
-    def close(self):
+    def close(self,detach_control=True):
         try:
-            detach(self.w,self.ctrl)
+            if detach_control:detach(self.w,self.ctrl)
         finally:
             self.path.cleanup()
 
