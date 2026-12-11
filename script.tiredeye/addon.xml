@@ -12,6 +12,7 @@
     <platform>all</platform>
     <license>MIT</license>
     <source>https://github.com/kcook98765/script.tiredeye</source>
+    <forum>https://forum.kodi.tv/showthread.php?tid=390211</forum>
     <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart><screenshot>resources/screenshots/estuary-movies.jpg</screenshot><screenshot>resources/screenshots/tv-episode.jpg</screenshot><screenshot>resources/screenshots/aura-movies.jpg</screenshot><screenshot>resources/screenshots/settings.jpg</screenshot></assets>
   </extension>
 </addon>
