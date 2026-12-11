@@ -7,6 +7,8 @@
   <setting id="settle_before_reading" label="32013" type="bool" default="true"/>
   <setting id="settle_delay" label="32014" type="enum" lvalues="32015|32016|32017|32018|32019" default="1"/>
   <setting id="display_timeout" label="32020" type="enum" lvalues="32003|32019|32021|32022|32023|32024|32025" default="0"/>
+  <setting id="finish_scroll_before_minimize" label="32034" type="bool" default="false"/>
+  <setting id="post_scroll_hold" label="32035" type="enum" lvalues="32015|32016|32017|32018|32019|32036|32037|32038|32039|32021" default="2"/>
   <setting id="overlay_corner" label="32026" type="enum" lvalues="32027|32028|32029|32030|32031" default="0"/>
   <setting id="verbose" label="32033" type="bool" default="false"/>
  </category>
