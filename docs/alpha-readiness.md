@@ -1,4 +1,12 @@
-# TiredEye 0.1.0 Alpha readiness
+# TiredEye Alpha readiness
+
+## 0.1.2: Shield smoke test passed; public package on hold
+
+The owner confirmed the private 0.1.2 build works on Shield. Disposable Kodi 21.3 also verified the default three-second and configured ten-second pauses after the last line, short-text timeout, and normal navigation. Eight unit tests passed. The exact install ZIP is identified by SHA-256 `3e733d457b3313cdc54f57daebb32c496109acf4bad3f68a784859fcdbb6d3af`.
+
+The known Kodi-level disable/re-enable stall reproduced on the first rapid cycle with the 0.1.2 card expanded. Both enable endpoints acknowledged the change and JSON-RPC Ping responded, but Kodi stopped answering the subsequent GUI info-label call. The root cause has not been established. This was a separate lifecycle test, not a failure of ordinary navigation or of the in-add-on **Enable TiredEye** control. Keep [issue #4](https://github.com/kcook98765/script.tiredeye/issues/4) open. The source can be reviewed and merged; the public ZIP and the Omega listing remain on hold.
+
+## 0.1.0: Historical readiness record
 
 **GO for Kyle’s private test on Kodi 21.3 Omega. NO-GO for public Alpha today.** Clean install and normal use passed, but one back-to-back Kodi-level disable/re-enable attempt stalled that disposable Kodi session. A separate run that waited for service shutdown passed, as did a subsequent clean quit and restart with the setting retained. The safer way to switch the lens off during testing is with **Configure → Enable TiredEye** or its Program add-on shortcut. Publication, registration in kcook-lab-repo and a public forum post require explicit approval and did not happen.
 
