@@ -138,3 +138,27 @@ msgstr ""
 msgctxt "#32033"
 msgid "Log enable and disable events (no media details)"
 msgstr ""
+
+msgctxt "#32034"
+msgid "Finish scrolling before auto-minimize"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Pause after scrolling"
+msgstr ""
+
+msgctxt "#32036"
+msgid "6 seconds"
+msgstr ""
+
+msgctxt "#32037"
+msgid "7 seconds"
+msgstr ""
+
+msgctxt "#32038"
+msgid "8 seconds"
+msgstr ""
+
+msgctxt "#32039"
+msgid "9 seconds"
+msgstr ""

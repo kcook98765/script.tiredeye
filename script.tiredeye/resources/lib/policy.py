@@ -33,3 +33,29 @@ def media_context(kind,title, first_label):
         parts.append(tvshow)
     return ' · '.join(parts)
 
+
+# Preserve the normal scroll pacing and give the last lines their usual dwell.
+SCROLL_START_HOLD = 2.5
+SCROLL_END_HOLD = 8.0
+
+def scroll_offset(elapsed, maxoffset, line_height, line_ms, once=False):
+    if not line_ms or not maxoffset:
+        return 0
+    speed = line_height * 1000 / line_ms
+    travel = maxoffset / speed
+    if not once:
+        elapsed %= SCROLL_START_HOLD + travel + SCROLL_END_HOLD
+    if elapsed >= SCROLL_START_HOLD + travel:
+        return maxoffset
+    offset = max(0, int((elapsed - SCROLL_START_HOLD) * speed))
+    return offset // 6 * 6
+
+def post_scroll_seconds(index):
+    return index + 1 if 0 <= index <= 9 else 3
+
+def auto_minimize_due(now, shown_since, timeout, wait_for_scroll, bottom_since, end_hold):
+    if not timeout or now - shown_since < timeout:
+        return False
+    return not wait_for_scroll or (
+        bottom_since is not None and now - bottom_since >= end_hold
+    )

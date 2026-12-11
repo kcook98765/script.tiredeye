@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import xbmc
 import xbmcgui
 from PIL import Image,ImageDraw,ImageFont
-from .policy import corner_rect
+from .policy import auto_minimize_due, corner_rect, scroll_offset
 
 BADGE=str(Path(__file__).resolve().parents[2]/"waiting.png")
 BADGE_BOUNDS=(1818,44,64,64)
@@ -95,6 +95,8 @@ class Panel:
             q=ImageDraw.Draw(self.body)
             for i,line in enumerate(lines):q.text((0,i*self.line+4),line,font=font,fill='white')
             self.maxoffset=max(0,self.body.height-self.visible)
+        self.can_scroll=bool(self.ms and self.maxoffset)
+        self.bottom_since=None
         self.plot=body_mode
         self.ctrl=None; self.prev=None;self.offset=-1;self.n=0
         try:
@@ -119,7 +121,10 @@ class Panel:
         if self.prev and self.n>=3:
             (Path(self.path.name)/f'{self.n-2}.png').unlink(missing_ok=True)
         self.prev=png;self.offset=offset
-    def tick(self):
+    def auto_minimize_due(self,now,timeout,finish_scroll,end_hold):
+        return auto_minimize_due(now,self.since,timeout,
+                                 finish_scroll and self.can_scroll,self.bottom_since,end_hold)
+    def tick(self,finish_scroll=False):
         if self.animating:
             f=max(0,min(1,(time.monotonic()-self.since+EXPAND_SECONDS)/EXPAND_SECONDS))
             k=1-(1-f)**3
@@ -132,12 +137,14 @@ class Panel:
                 self.layout=rect
             self.animating=f<1
             if self.animating:return
-        if self.ms and self.maxoffset:
-            elapsed=time.monotonic()-self.since
-            travel=self.maxoffset*self.ms/1000/self.line
-            elapsed=elapsed%(2.5+travel+8)
-            offset=min(self.maxoffset,max(0,int((elapsed-2.5)*1000/self.ms*self.line)))
-            self.render(offset//6*6 if offset<self.maxoffset else offset)
+        if self.can_scroll:
+            offset=scroll_offset(time.monotonic()-self.since,self.maxoffset,
+                                 self.line,self.ms,once=finish_scroll)
+            self.render(offset)
+            if offset==self.maxoffset:
+                if self.bottom_since is None:self.bottom_since=time.monotonic()
+            else:
+                self.bottom_since=None
     def close(self):
         try:
             detach(self.w,self.ctrl)

@@ -6,6 +6,7 @@ import xbmcvfs
 from .settings import ADDON, TIMEOUTS
 from .overlay import Panel, BADGE, BADGE_BOUNDS, bounds, corner_rect, detach
 from .selection import focus, snapshot
+from .policy import post_scroll_seconds
 
 FLAG="local.tiredeye.active"
 
@@ -39,6 +40,7 @@ def run():
             use_badge=ADDON.getSettingBool('settle_before_reading')
             index=ADDON.getSettingInt('display_timeout')
             timeout=TIMEOUTS[index] if 0<=index<len(TIMEOUTS) else 0
+            finish_scroll=bool(timeout and ADDON.getSettingBool('finish_scroll_before_minimize'))
             if not timeout or not enabled:
                 sleeping=False;rearming=False
             if sleeping and not xbmc.getCondVisibility('System.IdleTime(1)'):
@@ -48,7 +50,8 @@ def run():
             wait_for_pause=use_badge or rearming
             quiet=(not wait_for_pause or xbmc.getCondVisibility(f'System.IdleTime({delay})'))
             quiet=quiet and now-changed >= (delay if wait_for_pause else .20)
-            if current and timeout and now-current.since>=timeout:
+            end_hold=post_scroll_seconds(ADDON.getSettingInt('post_scroll_hold')) if finish_scroll else 0
+            if current and current.auto_minimize_due(now,timeout,finish_scroll,end_hold):
                 # Natural timeout, not an input-triggered collapse.
                 if (f,corner)==shown and (not wait_for_pause or quiet):
                     sleeping=True
@@ -65,7 +68,7 @@ def run():
                 badge_window.addControl(badge)
                 badge_id=wait_id
             if current:
-                current.tick()
+                current.tick(finish_scroll=finish_scroll)
             elif f is not None and quiet and not sleeping:
                 current=Panel(xbmcgui.Window(f[0]),f,root,animate=wait_for_pause,corner=corner)
                 shown=(f,corner)
