@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3 candidate (unreleased)
+## 0.1.3 Alpha
 
 - Separate the overlay renderer from Kodi's add-on service shutdown. A quick re-enable keeps the same renderer; after a settled disable it removes its own overlay.
 - Include the Kodi forum link in add-on metadata.

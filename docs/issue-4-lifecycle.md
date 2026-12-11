@@ -1,4 +1,4 @@
-# Rapid enable/disable investigation (unreleased 0.1.3)
+# Rapid enable/disable investigation (0.1.3 Alpha)
 
 The 0.1.2 shutdown trace reached `Window.removeControl()` while a TiredEye
 overlay was attached and never returned before the disposable Kodi GUI timed
@@ -26,7 +26,9 @@ for that check and avoids synchronous GUI teardown after its Kodi monitor aborts
 | Direct application quit with overlay present | Clean exit; no forced Python stop and no retained frames |
 | Clean install and reading behavior | Long plot reached final lines, short timeout and navigation passed |
 | 0.1.2 ZIP to 0.1.3 ZIP upgrade | Exact package, selected settings and overlay verified |
-| Shield, other platforms, uninstall | Not tested |
+| Shield | Owner reported the test passed |
+| Canonical release ZIP via isolated Omega repository | Native install and uninstall passed |
+| Other platforms | Not tested |
 
-Package SHA-256: `ddc18ab70682f3bcf50100ab451744daf5a322ebe421760646a506bfdbbf18cd`.
-This candidate was not published. No Kodi core change or upstream filing.
+Private test ZIP SHA-256: `ddc18ab70682f3bcf50100ab451744daf5a322ebe421760646a506bfdbbf18cd`.
+The [public 0.1.3 Alpha ZIP](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.3-alpha) uses canonical archive timestamps and identical runtime files. No Kodi core change or upstream filing.

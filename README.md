@@ -38,7 +38,7 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ## Install
 
-**Available now: TiredEye 0.1.2 Alpha for Kodi 21 Omega.** Both install routes below use the same package.
+**Available now: TiredEye 0.1.3 Alpha for Kodi 21 Omega.** Both install routes below use the same package.
 
 ### Recommended: kcook-lab-repo
 
@@ -48,11 +48,11 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ### Alternative: GitHub release ZIP
 
-1. Download `script.tiredeye-0.1.2.zip` under **Assets** on the [0.1.2 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.2-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
+1. Download `script.tiredeye-0.1.3.zip` under **Assets** on the [0.1.3 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.3-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
 2. In Kodi, choose **Add-ons → Install from zip file**, then select the ZIP without extracting it. Review Kodi's **Unknown sources** warning if prompted. Keep the official Kodi Add-on repository enabled for the image library dependency.
 3. To update a ZIP-only install manually, install the newer release ZIP.
 
-**Known Alpha issue:** Rapidly disabling and immediately re-enabling the add-on through Kodi's add-on controls can leave Kodi unresponsive. Use **Configure → Enable TiredEye** or the Program add-on shortcut to toggle the overlay instead. See [issue #4](https://github.com/kcook98765/script.tiredeye/issues/4).
+**Upgrading from 0.1.2?** Version 0.1.3 fixes the rapid disable/re-enable stall ([issue #4](https://github.com/kcook98765/script.tiredeye/issues/4)). For everyday toggling, use **Configure → Enable TiredEye**.
 
 ## Use TiredEye
 
