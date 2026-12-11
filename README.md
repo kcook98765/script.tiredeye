@@ -28,21 +28,19 @@ Captured from Kodi with a synthetic library.
 
 ## Install
 
-**Alpha status:** TiredEye’s source is public, but the public release ZIP and the Omega catalog listing are not live yet. If you already have the private Alpha test ZIP, use the manual steps below.
+**Available now: [TiredEye 0.1.2 Alpha](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.2-alpha) for Kodi 21 Omega.** Install the GitHub ZIP below. TiredEye is not yet listed in kcook-lab-repo.
 
-### Recommended: kcook-lab-repo (Kodi 21 Omega)
+### Install from GitHub
 
-Once TiredEye is listed, install it through [kcook-lab-repo](https://kcook98765.github.io/kcook-lab-repo/) so Kodi can find future updates.
+1. Download `script.tiredeye-0.1.2.zip` under **Assets** on the [0.1.2 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.2-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
+2. In Kodi, choose **Add-ons → Install from zip file**, then select the ZIP without extracting it. Review Kodi's **Unknown sources** warning if prompted. Keep the official Kodi Add-on repository enabled for the image library dependency.
+3. ZIP installs are updated manually by installing a newer release ZIP.
 
-1. If you don’t already have the repository, open **Settings → File manager → Add source** in Kodi. Enter `https://kcook98765.github.io/kcook-lab-repo/` and name the source **kcook-lab-repo**.
-2. Go to **Add-ons → Install from zip file → kcook-lab-repo** and select the repository installer ZIP listed on the source page. If prompted, review Kodi’s **Unknown sources** warning before enabling it.
-3. Open **Add-ons → Install from repository → kcook-lab-repo → Program add-ons → TiredEye**, then choose **Install**.
+### Repository installs (pending)
 
-### Optional: GitHub release ZIP
+[kcook-lab-repo](https://kcook98765.github.io/kcook-lab-repo/) will be the preferred install and update route once the add-on is listed in its Omega catalog.
 
-1. Once available, download `script.tiredeye-0.1.0.zip` from the **Assets** section of [TiredEye’s GitHub Releases](https://github.com/kcook98765/script.tiredeye/releases). Don’t use the auto-generated **Source code (zip)**. Private testers can use their supplied copy of the installable ZIP instead.
-2. Leave the ZIP compressed. In Kodi, open **Add-ons → Install from zip file** and select it. Keep the official Kodi Add-on repository enabled so Kodi can resolve the image library if needed.
-3. When using only the GitHub ZIP, download and install new release ZIPs manually.
+**Known Alpha issue:** Rapidly disabling and immediately re-enabling the add-on through Kodi's add-on controls can leave Kodi unresponsive. Use **Configure → Enable TiredEye** or the Program add-on shortcut to toggle the overlay instead. See [issue #4](https://github.com/kcook98765/script.tiredeye/issues/4).
 
 ## Use TiredEye
 
