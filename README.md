@@ -4,6 +4,12 @@
 
 This is an **Alpha** accessibility utility, not a screen magnifier. It enlarges the text Kodi provides, not the whole interface. It doesn’t replace your skin, change library data, remap remote buttons, or require Kodi Lab or AI.
 
+## Walkthrough
+
+[![Watch the TiredEye Kodi walkthrough on YouTube](https://i.ytimg.com/vi/KZKr2Bhctug/hqdefault.jpg)](https://youtu.be/KZKr2Bhctug)
+
+The walkthrough shows the lens expanding when you pause, the icon while you navigate, and examples in Estuary and Aura. The video opens on YouTube.
+
 ## Screenshots
 
 Captured from Kodi with a synthetic library.
