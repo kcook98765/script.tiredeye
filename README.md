@@ -12,7 +12,19 @@ The walkthrough shows the lens expanding when you pause, the icon while you navi
 
 ## Screenshots
 
-Captured from Kodi with a synthetic library.
+**New in 0.1.2.** These two screenshots are from the released ZIP running in Kodi 21.3 with a synthetic library.
+
+**Choose how long to show the last lines.** With **Finish scrolling before auto-minimize** on, **Pause after scrolling** defaults to 3 seconds and can be set from 1 to 10 seconds.
+
+[![Kodi settings with Pause after scrolling highlighted at 3 seconds](docs/screenshots/0.1.2/settings.jpg)](docs/screenshots/0.1.2/settings.jpg)
+
+**Read to the end.** The card can stay up for a long plot even after the regular 5-second auto-minimize timer has passed. It still gets out of the way when you move to another item.
+
+[![TiredEye holding the final lines of a long movie plot in the enlarged reading card](docs/screenshots/0.1.2/last-lines.jpg)](docs/screenshots/0.1.2/last-lines.jpg)
+
+### Earlier examples
+
+These screenshots show the movie, TV, music, and navigation views, including Aura:
 
 [![Estuary movie browsing](script.tiredeye/resources/screenshots/estuary-movies.jpg)](script.tiredeye/resources/screenshots/estuary-movies.jpg)
 
@@ -23,8 +35,6 @@ Captured from Kodi with a synthetic library.
 [![Small magnifier while moving](script.tiredeye/resources/screenshots/navigation-badge.jpg)](script.tiredeye/resources/screenshots/navigation-badge.jpg)
 
 [![Aura with the card placed at lower right](script.tiredeye/resources/screenshots/aura-movies.jpg)](script.tiredeye/resources/screenshots/aura-movies.jpg)
-
-[![TiredEye settings](script.tiredeye/resources/screenshots/settings.jpg)](script.tiredeye/resources/screenshots/settings.jpg)
 
 ## Install
 
