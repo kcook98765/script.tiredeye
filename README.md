@@ -38,17 +38,19 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ## Install
 
-**Available now: [TiredEye 0.1.2 Alpha](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.2-alpha) for Kodi 21 Omega.** Install the GitHub ZIP below. TiredEye is not yet listed in kcook-lab-repo.
+**Available now: TiredEye 0.1.2 Alpha for Kodi 21 Omega.** Both install routes below use the same package.
 
-### Install from GitHub
+### Recommended: kcook-lab-repo
+
+1. Install [kcook-lab-repo](https://kcook98765.github.io/kcook-lab-repo/) if it is not already installed. In Kodi, add the repository site under **Settings → File manager → Add source**, then select the repository installer ZIP from **Add-ons → Install from zip file**.
+2. In Kodi, open **Add-ons → Install from repository → kcook-lab-repo → Services → TiredEye**, then choose **Install**. If it isn’t listed yet, check for updates and reopen the repository.
+3. Kodi can discover future versions through the repository.
+
+### Alternative: GitHub release ZIP
 
 1. Download `script.tiredeye-0.1.2.zip` under **Assets** on the [0.1.2 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.2-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
 2. In Kodi, choose **Add-ons → Install from zip file**, then select the ZIP without extracting it. Review Kodi's **Unknown sources** warning if prompted. Keep the official Kodi Add-on repository enabled for the image library dependency.
-3. ZIP installs are updated manually by installing a newer release ZIP.
-
-### Repository installs (pending)
-
-[kcook-lab-repo](https://kcook98765.github.io/kcook-lab-repo/) will be the preferred install and update route once the add-on is listed in its Omega catalog.
+3. To update a ZIP-only install manually, install the newer release ZIP.
 
 **Known Alpha issue:** Rapidly disabling and immediately re-enabling the add-on through Kodi's add-on controls can leave Kodi unresponsive. Use **Configure → Enable TiredEye** or the Program add-on shortcut to toggle the overlay instead. See [issue #4](https://github.com/kcook98765/script.tiredeye/issues/4).
 
