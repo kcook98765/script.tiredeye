@@ -1,10 +1,10 @@
 # TiredEye Alpha readiness
 
-## 0.1.2: Shield smoke test passed; public package on hold
+## 0.1.2: Shield smoke test passed; GitHub Alpha released
 
 The owner confirmed the private 0.1.2 build works on Shield. Disposable Kodi 21.3 also verified the default three-second and configured ten-second pauses after the last line, short-text timeout, and normal navigation. Eight unit tests passed. The exact install ZIP is identified by SHA-256 `3e733d457b3313cdc54f57daebb32c496109acf4bad3f68a784859fcdbb6d3af`.
 
-The known Kodi-level disable/re-enable stall reproduced on the first rapid cycle with the 0.1.2 card expanded. Both enable endpoints acknowledged the change and JSON-RPC Ping responded, but Kodi stopped answering the subsequent GUI info-label call. The root cause has not been established. This was a separate lifecycle test, not a failure of ordinary navigation or of the in-add-on **Enable TiredEye** control. Keep [issue #4](https://github.com/kcook98765/script.tiredeye/issues/4) open. The source can be reviewed and merged; the public ZIP and the Omega listing remain on hold.
+The known Kodi-level disable/re-enable stall reproduced on the first rapid cycle with the 0.1.2 card expanded. Both enable endpoints acknowledged the change and JSON-RPC Ping responded, but Kodi stopped answering the subsequent GUI info-label call. The root cause has not been established. This was a separate lifecycle test, not a failure of ordinary navigation or of the in-add-on **Enable TiredEye** control. Keep [issue #4](https://github.com/kcook98765/script.tiredeye/issues/4) open. The exact ZIP is available as a [GitHub Alpha prerelease](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.2-alpha) with this limitation disclosed. The Omega catalog listing remains pending.
 
 ## 0.1.0: Historical readiness record
 
