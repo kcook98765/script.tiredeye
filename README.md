@@ -26,12 +26,29 @@ Captured from Kodi with a synthetic library.
 
 [![TiredEye settings](script.tiredeye/resources/screenshots/settings.jpg)](script.tiredeye/resources/screenshots/settings.jpg)
 
-## Install and use
+## Install
 
-1. For private Alpha testing, get the reviewed `script.tiredeye-0.1.0.zip` test package and leave it zipped. Once public publication is approved, the standalone ZIP will be in [Releases](https://github.com/kcook98765/script.tiredeye/releases).
-2. In Kodi, open **Add-ons → Install from zip file**. Select the package and let Kodi resolve its Python Imaging Library dependency. If Unknown sources is off, enable it only if you trust the ZIP, then turn it back off if you prefer.
-3. Open Movies, TV shows, or Music. Move to an item and pause. The small magnifier expands into a reading card after two seconds by default. No extra remote buttons are needed.
-4. To switch the lens off or back on, run **Program add-ons → TiredEye**. For permanent control, use **Configure → Enable TiredEye**. If you still have **Focus Lens (Test)** running, toggle that prototype off to avoid two overlays. This is a separate add-on ID and does not replace or import the prototype.
+**Alpha status:** TiredEye’s source is public, but the public release ZIP and the Omega catalog listing are not live yet. If you already have the private Alpha test ZIP, use the manual steps below.
+
+### Recommended: kcook-lab-repo (Kodi 21 Omega)
+
+Once TiredEye is listed, install it through [kcook-lab-repo](https://kcook98765.github.io/kcook-lab-repo/) so Kodi can find future updates.
+
+1. If you don’t already have the repository, open **Settings → File manager → Add source** in Kodi. Enter `https://kcook98765.github.io/kcook-lab-repo/` and name the source **kcook-lab-repo**.
+2. Go to **Add-ons → Install from zip file → kcook-lab-repo** and select the repository installer ZIP listed on the source page. If prompted, review Kodi’s **Unknown sources** warning before enabling it.
+3. Open **Add-ons → Install from repository → kcook-lab-repo → Program add-ons → TiredEye**, then choose **Install**.
+
+### Optional: GitHub release ZIP
+
+1. Once available, download `script.tiredeye-0.1.0.zip` from the **Assets** section of [TiredEye’s GitHub Releases](https://github.com/kcook98765/script.tiredeye/releases). Don’t use the auto-generated **Source code (zip)**. Private testers can use their supplied copy of the installable ZIP instead.
+2. Leave the ZIP compressed. In Kodi, open **Add-ons → Install from zip file** and select it. Keep the official Kodi Add-on repository enabled so Kodi can resolve the image library if needed.
+3. When using only the GitHub ZIP, download and install new release ZIPs manually.
+
+## Use TiredEye
+
+Open Movies, TV shows, or Music. Move to an item and pause. The magnifier expands after two seconds by default. No extra remote buttons are needed.
+
+To switch the lens off or back on, run **Program add-ons → TiredEye** or use **Configure → Enable TiredEye**. If you still have **Focus Lens (Test)** running, turn that prototype off to avoid two overlays. TiredEye has a separate add-on ID and does not replace or import the prototype.
 
 ## Configure
 
