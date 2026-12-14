@@ -2,6 +2,9 @@
 from contextlib import contextmanager
 import sqlite3
 
+# Python < 3.11 omits the SQLite result-code constants and exception attribute.
+_SQLITE_BUSY = getattr(sqlite3, "SQLITE_BUSY", 5)
+
 @contextmanager
 def renderer_lease(path):
     conn=sqlite3.connect(path,timeout=0)
@@ -10,7 +13,7 @@ def renderer_lease(path):
             conn.execute('BEGIN IMMEDIATE')
         except sqlite3.OperationalError as exc:
             code=getattr(exc,'sqlite_errorcode',None)
-            if code!=sqlite3.SQLITE_BUSY and not (code is None and str(exc)=='database is locked'):
+            if code!=_SQLITE_BUSY and not (code is None and str(exc)=='database is locked'):
                 raise
             yield False
         else:

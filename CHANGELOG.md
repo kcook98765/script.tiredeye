@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 Alpha
+
+- Use one renderer lifecycle on Kodi 20 Nexus to avoid the shutdown crash on stock Ubuntu 20.5. The reading card and normal installation stay the same.
+- Fix SQLite renderer locking on older bundled Python versions, including Kodi 19 Matrix.
+- Use the same add-on ZIP for Matrix, Nexus, Omega, and Piers RC2.
+
 ## 0.1.3 Alpha
 
 - Separate the overlay renderer from Kodi's add-on service shutdown. A quick re-enable keeps the same renderer; after a settled disable it removes its own overlay.

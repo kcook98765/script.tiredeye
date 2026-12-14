@@ -10,7 +10,7 @@ from .policy import post_scroll_seconds
 
 FLAG="local.tiredeye.active"
 
-def run(should_stop):
+def run(should_stop, *, nexus=False):
     owner=xbmcgui.Window(10000)
     mon=xbmc.Monitor()
     current=None;shown=None;badge=None;badge_window=None;badge_id=None
@@ -18,6 +18,10 @@ def run(should_stop):
     sleeping=False;rearming=False
     changed=time.monotonic()
     root=xbmcvfs.translatePath('special://temp/')
+    keeper = None
+    if nexus:
+        from .nexus_overlay import OverlayOwner
+        keeper = OverlayOwner(owner, root, BADGE)
     try:
         while not mon.abortRequested():
             interval=.04 if current and current.animating else .08 if shown or badge else .12
@@ -56,21 +60,28 @@ def run(should_stop):
                 if (f,corner)==shown and (not wait_for_pause or quiet):
                     sleeping=True
             if current and ((f,corner)!=shown or not quiet or sleeping):
-                current.close();current=None;shown=None
+                current.close()
+                if keeper:keeper.forget(shown[0][0])
+                current=None;shown=None
             wait_id=((f[0],corner) if f is not None and
                      (sleeping or (wait_for_pause and not quiet)) else None)
             if badge is not None and wait_id!=badge_id:
                 detach(badge_window,badge)
+                if keeper:keeper.forget(badge_id[0])
                 badge=None;badge_window=None;badge_id=None
             if wait_id is not None and badge is None:
+                if keeper:keeper.reclaim(wait_id[0])
                 badge_window=xbmcgui.Window(wait_id[0])
-                badge=xbmcgui.ControlImage(*bounds(badge_window,corner_rect(BADGE_BOUNDS,corner)),BADGE)
+                badge=xbmcgui.ControlImage(*bounds(badge_window,corner_rect(BADGE_BOUNDS,corner)),keeper.badge if keeper else BADGE)
                 badge_window.addControl(badge)
+                if keeper:keeper.bind(wait_id[0], badge, keeper.directory)
                 badge_id=wait_id
             if current:
                 current.tick(finish_scroll=finish_scroll)
             elif f is not None and quiet and not sleeping:
+                if keeper:keeper.reclaim(f[0])
                 current=Panel(xbmcgui.Window(f[0]),f,root,animate=wait_for_pause,corner=corner)
+                if keeper:keeper.bind(f[0], current.ctrl, current.path.name)
                 shown=(f,corner)
                 rearming=False
     except Exception as exc:
@@ -81,7 +92,12 @@ def run(should_stop):
         # An ordinary add-on disable is detected separately by should_stop.
         gui_running=not mon.abortRequested()
         try:
-            if current:current.close(detach_control=gui_running)
-            if gui_running:detach(badge_window,badge)
+            if current:
+                current.close(detach_control=gui_running)
+                if keeper and gui_running:keeper.forget(shown[0][0])
+            if gui_running:
+                detach(badge_window,badge)
+                if keeper and badge_id:keeper.forget(badge_id[0])
         finally:
+            if keeper:keeper.close()
             if gui_running:owner.clearProperty(FLAG)

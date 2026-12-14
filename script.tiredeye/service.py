@@ -6,6 +6,16 @@ import xbmcvfs
 from resources.lib.lease import renderer_lease
 
 def main():
+    # Nexus can fail tearing down overlapping embedded Python interpreters.
+    # Use the same single-owner lifecycle on every Nexus platform.
+    if xbmc.getInfoLabel("System.BuildVersion").partition(".")[0] == "20":
+        try:
+            from resources.lib.runtime import run
+        except ImportError:
+            xbmc.log("TiredEye could not load its Kodi image library.", xbmc.LOGERROR)
+        else:
+            run(lambda: False, nexus=True)
+        return
     mon=xbmc.Monitor()
     lease=xbmcvfs.translatePath('special://temp/tiredeye-renderer.db')
     heartbeat=Path(lease).with_suffix('.heartbeat')
