@@ -65,7 +65,10 @@ def focus():
     if wid==12003 and estuary and kind=='movie' and cid not in PLOT_IDS:
         r=json.loads(xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"GUI.GetProperties","params":{"properties":["currentcontrol"]}}'))
         txt=r.get('result',{}).get('currentcontrol',{}).get('label','')
-        txt=clean(txt).removesuffix(' ( )').removesuffix(' ()')
+        txt=clean(txt)
+        for suffix in (' ( )', ' ()'):
+            if txt.endswith(suffix):
+                txt=txt[:-len(suffix)]
         return (wid,cid,'control',txt or 'Movie Info','',speed(wid),size(),'')
     if plot:
         mode='plot' if wid==12003 and estuary else 'generic'
