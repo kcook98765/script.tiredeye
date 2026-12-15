@@ -59,3 +59,11 @@ def auto_minimize_due(now, shown_since, timeout, wait_for_scroll, bottom_since, 
     return not wait_for_scroll or (
         bottom_since is not None and now - bottom_since >= end_hold
     )
+
+
+def text_width(draw, text, font):
+    """Measure text through the Pillow API bundled by this Kodi build."""
+    measure=getattr(draw, 'textlength', None)
+    if measure is not None:
+        return measure(text, font=font)
+    return draw.textsize(text, font=font)[0]

@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import xbmc
 import xbmcgui
 from PIL import Image,ImageDraw,ImageFont
-from .policy import auto_minimize_due, corner_rect, scroll_offset
+from .policy import auto_minimize_due, corner_rect, scroll_offset, text_width
 
 BADGE=str(Path(__file__).resolve().parents[2]/"waiting.png")
 BADGE_BOUNDS=(1818,44,64,64)
@@ -28,11 +28,11 @@ def detach(w,control):
         except RuntimeError:pass  # Kodi may already have closed the window.
 
 def fit(draw,value,font,width):
-    if draw.textlength(value,font=font)<=width:return value
+    if text_width(draw,value,font)<=width:return value
     lo,hi=0,len(value)
     while lo<hi:
         n=(lo+hi+1)//2
-        if draw.textlength(value[:n]+'…',font=font)<=width:lo=n
+        if text_width(draw,value[:n]+'…',font)<=width:lo=n
         else:hi=n-1
     return value[:lo].rstrip()+'…'
 
@@ -81,13 +81,13 @@ class Panel:
             lines=[];line=''
             words=[]
             for word in plot.split():
-                while d.textlength(word,font=font)>bw-44:
-                    n=max(1,int(len(word)*(bw-52)/d.textlength(word,font=font)))
-                    while n>1 and d.textlength(word[:n],font=font)>bw-44:n-=1
+                while text_width(d,word,font)>bw-44:
+                    n=max(1,int(len(word)*(bw-52)/text_width(d,word,font)))
+                    while n>1 and text_width(d,word[:n],font)>bw-44:n-=1
                     words.append(word[:n]);word=word[n:]
                 words.append(word)
             for word in words:
-                if line and d.textlength(line+' '+word,font=font)>bw-44:
+                if line and text_width(d,line+' '+word,font)>bw-44:
                     lines.append(line);line=word
                 else:line=(line+' '+word).lstrip()
             if line:lines.append(line)

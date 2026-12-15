@@ -3,7 +3,7 @@
 ## 0.1.5 Alpha
 
 - Use one renderer lifecycle on Kodi 20 Nexus to avoid the shutdown crash on stock Ubuntu 20.5. The reading card and normal installation stay the same.
-- Keep Movie Info working on Kodi builds that bundle Python 3.8.
+- Keep Movie Info working on Kodi builds that bundle Python 3.8, and use the older Pillow text measurement API where Kodi ships it.
 - Fix SQLite renderer locking on older bundled Python versions, including Kodi 19 Matrix.
 - Use the same add-on ZIP for Matrix, Nexus, Omega, and Piers RC2.
 
