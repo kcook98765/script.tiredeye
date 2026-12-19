@@ -1,7 +1,6 @@
-import xbmcaddon
-import xbmcgui
+import sys
 
-addon=xbmcaddon.Addon()
-enabled=not addon.getSettingBool('lens_enabled')
-addon.setSettingBool('lens_enabled',enabled)
-xbmcgui.Dialog().notification('TiredEye','Lens on' if enabled else 'Lens off',time=1600)
+from resources.lib.controls import dispatch
+
+if __name__ == "__main__":
+    dispatch(sys.argv[1:] or ["toggle"])

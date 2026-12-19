@@ -108,7 +108,7 @@ msgid "30 seconds"
 msgstr ""
 
 msgctxt "#32026"
-msgid "Overlay corner"
+msgid "Position preset"
 msgstr ""
 
 msgctxt "#32027"
@@ -161,4 +161,52 @@ msgstr ""
 
 msgctxt "#32039"
 msgid "9 seconds"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Show small icon when the card is closed"
+msgstr ""
+
+msgctxt "#32044"
+msgid "Lens on"
+msgstr ""
+
+msgctxt "#32045"
+msgid "Lens off"
+msgstr ""
+
+msgctxt "#32046"
+msgid "Could not complete the TiredEye action."
+msgstr ""
+
+msgctxt "#32065"
+msgid "Overlay position"
+msgstr ""
+
+msgctxt "#32071"
+msgid "Top center"
+msgstr ""
+
+msgctxt "#32072"
+msgid "Left center"
+msgstr ""
+
+msgctxt "#32073"
+msgid "Right center"
+msgstr ""
+
+msgctxt "#32074"
+msgid "Bottom center"
+msgstr ""
+
+msgctxt "#32075"
+msgid "Display mode · Overlay"
+msgstr ""
+
+msgctxt "#32076"
+msgid "General"
+msgstr ""
+
+msgctxt "#32077"
+msgid "Diagnostics"
 msgstr ""

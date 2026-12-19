@@ -1,0 +1,7 @@
+<keymap>
+  <global>
+    <keyboard>
+      <f12>RunScript(script.tiredeye,toggle)</f12>
+    </keyboard>
+  </global>
+</keymap>

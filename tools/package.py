@@ -12,7 +12,7 @@ def package(out):
     manifest=ET.parse(ADDON/'addon.xml').getroot()
     assert manifest.attrib['id']==ADDON.name
     assert {e.attrib['addon'] for e in manifest.findall('requires/import')}=={'xbmc.python','script.module.pil'}
-    expected={'addon.xml','default.py','service.py','renderer.py','icon.png','fanart.jpg','waiting.png','LICENSE.txt'}
+    expected={'addon.xml','context.py','default.py','service.py','renderer.py','icon.png','fanart.jpg','waiting.png','LICENSE.txt'}
     files=[]
     for p in sorted(ADDON.rglob('*')):
         if not p.is_file():continue
@@ -25,6 +25,8 @@ def package(out):
             compile(body,str(rel),'exec')
         files.append(p)
     assert expected<={p.name for p in files}
+    for e in manifest.findall(".//item[@library]"):
+        assert ADDON/e.get('library') in files,e.get('library')
     for e in manifest.findall(".//assets/*"):
         assert ADDON/e.text in files,e.text
     out.mkdir(parents=True,exist_ok=True)

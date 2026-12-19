@@ -1,0 +1,11 @@
+<keymap>
+  <global>
+    <keyboard>
+      <f6>RunScript(script.tiredeye,position)</f6>
+      <f7>Addon.OpenSettings(script.tiredeye)</f7>
+      <f5>RunScript(/fixture/setting_probe.py,read)</f5>
+      <f10>RunScript(/fixture/setting_probe.py,seed-local7)</f10>
+    </keyboard>
+  </global>
+  <AddonSettings><keyboard><f4>SetFocus(28)</f4></keyboard></AddonSettings>
+</keymap>

@@ -1,26 +1,54 @@
 """Render the reading card and position Kodi image controls."""
 import time
+from math import ceil, floor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import xbmc
 import xbmcgui
 from PIL import Image,ImageDraw,ImageFont
 from .policy import auto_minimize_due, corner_rect, scroll_offset, text_width
+from .placement import EDGE_CENTERS, SAFE_AREA, UI_SIZE, anchored_rect
 
 BADGE=str(Path(__file__).resolve().parents[2]/"waiting.png")
 BADGE_BOUNDS=(1818,44,64,64)
 EXPAND_SECONDS=.30
 
+def card_rect(wid, mode):
+    if mode=='control':
+        return (1350,36,534,151)
+    if wid==12003 and mode=='plot':
+        return (34,165,575,505)
+    return (1268,132,610,310 if mode=='title' else 490)
+
+def badge_bounds(w, corner):
+    return bounds(w, corner_rect(BADGE_BOUNDS, corner), anchor=EDGE_CENTERS.get(corner))
+
 def lens_font(size):
     return ImageFont.truetype(str(Path(__file__).resolve().parents[1]/"fonts/DejaVuSans.ttf"),size)
 
-def bounds(w, rect):
+def coordinate_size(w):
     if xbmc.getSkinDir()=='skin.estuary':
+        return UI_SIZE
+    return w.getWidth() or UI_SIZE[0],w.getHeight() or UI_SIZE[1]
+
+def scaled_safe_area(width,height):
+    ui_width,ui_height=UI_SIZE
+    left,top,right,bottom=SAFE_AREA
+    return (ceil(left*width/ui_width),ceil(top*height/ui_height),
+            floor(right*width/ui_width),floor(bottom*height/ui_height))
+
+def bounds(w, rect, *, anchor=None):
+    ui_width,ui_height=UI_SIZE
+    coord_width,coord_height=coordinate_size(w)
+    if (coord_width,coord_height)==UI_SIZE and anchor is None:
         return rect
-    sx=(w.getWidth() or 1920)/1920
-    sy=(w.getHeight() or 1080)/1080
+    sx,sy=coord_width/ui_width,coord_height/ui_height
     x,y,width,height=rect
-    return round(x*sx),round(y*sy),max(1,round(width*sx)),max(1,round(height*sy))
+    x,y=round(x*sx),round(y*sy)
+    width,height=max(1,round(width*sx)),max(1,round(height*sy))
+    if anchor is not None:
+        return anchored_rect((x,y,width,height),anchor,area=scaled_safe_area(coord_width,coord_height))
+    return x,y,width,height
 
 def detach(w,control):
     if control is not None:
@@ -40,18 +68,21 @@ class Panel:
     def __init__(self,w,state,root,animate=False,corner=0):
         self.w=w
         wid,cid,mode,title,plot,(rate,self.ms),scale,detail_line=state
-        if mode=='control':
-            self.x,self.y,bw,bh=1350,36,534,151
-        elif wid==12003 and mode=='plot':
-            self.x,self.y,bw,bh=34,165,575,505
-        else:
-            self.x,self.y,bw,bh=1268,132,610,310 if mode=='title' else 490
-        self.bw,self.bh=bw,bh
-        self.end=bounds(w,corner_rect((self.x,self.y,bw,bh),corner))
-        x,y,iw,ih=bounds(w,corner_rect(BADGE_BOUNDS,corner))
+        original=card_rect(wid,mode)
+        _,_,bw,bh=original
+        self.anchor=EDGE_CENTERS.get(corner)
+        rect=corner_rect(original,corner)
+        self.end=bounds(w,rect,anchor=self.anchor)
+        x,y,iw,ih=badge_bounds(w,corner)
         sw,sh=max(1,self.end[2]//9),max(1,self.end[3]//9)
-        # Start centered on the waiting icon, including in lower corners.
-        self.start=(x+(iw-sw)//2,y+(ih-sh)//2,sw,sh)
+        if self.anchor is not None:
+            sw,sh=min(sw,iw),min(sh,ih)
+        if self.anchor is None:
+            # Start centered on the waiting icon, including in lower corners.
+            self.start=(x+(iw-sw)//2,y+(ih-sh)//2,sw,sh)
+        else:
+            self.animation_area=scaled_safe_area(*coordinate_size(w))
+            self.start=anchored_rect((0,0,sw,sh),self.anchor,area=self.animation_area)
         self.animating=animate
         self.layout=self.start if animate else self.end
         self.path=TemporaryDirectory(prefix='focus-plot-',dir=root)
@@ -129,6 +160,9 @@ class Panel:
             f=max(0,min(1,(time.monotonic()-self.since+EXPAND_SECONDS)/EXPAND_SECONDS))
             k=1-(1-f)**3
             rect=tuple(round(a+(b-a)*k) for a,b in zip(self.start,self.end))
+            if self.anchor is not None:
+                # Resize into the anchored edge throughout the animation.
+                rect=anchored_rect(rect,self.anchor,area=self.animation_area)
             if rect!=self.layout:
                 x,y,w,h=rect
                 self.ctrl.setPosition(x,y)

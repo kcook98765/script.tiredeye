@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6~local8 (local candidate)
+
+- Offer four corner and four edge-center presets, plus Default (by view).
+- Remove experimental manual placement. Upgrades keep the selected preset, lens and idle-icon preferences. Earlier position records stay in the profile for rollback.
+- Toggle from Kodi's item Context menu, the Program add-on or an optional keyboard or remote shortcut.
+
 ## 0.1.5 Alpha
 
 - Use one renderer lifecycle on Kodi 20 Nexus to avoid the shutdown crash on stock Ubuntu 20.5. The reading card and normal installation stay the same.

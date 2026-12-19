@@ -4,9 +4,11 @@ import re
 import xbmc
 import xbmcgui
 from .policy import media_context
-from .settings import ADDON, SCROLL, size
+from .settings import SCROLL, read_int, size
 
 PLOT_IDS={138,139}
+NO_DIALOG=9999
+INFO_WINDOWS={10135,10146,10600,10601,12001,12003}
 
 def snapshot():
     # Only observe Kodi UI state; never consume or register an input action.
@@ -21,13 +23,9 @@ def clean(s):
     s=re.sub(r'\[(?:/?(?:B|I|UPPERCASE|LOWERCASE|COLOR)(?: [^\]]+)?|CR)\]', ' ', s, flags=re.I)
     return ' '.join(s.split())
 
-# Retain Estuary's movie-info focus behavior. Other metadata views use
-# Kodi's native focused ListItem labels, without guessing skin control IDs.
-INFO_WINDOWS={10135,10146,10600,10601,12001,12003}
-
 def speed(wid):
     setting='info_speed' if wid in INFO_WINDOWS else 'list_speed'
-    return SCROLL.get(ADDON.getSettingInt(setting),SCROLL[2])
+    return SCROLL.get(read_int(setting),SCROLL[2])
 
 def first_label(fields):
     for field in fields:
@@ -38,9 +36,9 @@ def first_label(fields):
 def focus():
     active=xbmcgui.getCurrentWindowId()
     dialog=xbmcgui.getCurrentWindowDialogId()
-    wid=dialog if dialog>9999 else active
+    wid=dialog if dialog>NO_DIALOG else active
     if xbmc.getCondVisibility('System.ScreenSaverActive') or xbmc.Player().isPlayingVideo():return None
-    if dialog>9999 and wid not in INFO_WINDOWS:return None
+    if dialog>NO_DIALOG and wid not in INFO_WINDOWS:return None
     estuary=xbmc.getSkinDir()=='skin.estuary'
     kind=first_label(('DBType',))
     label=first_label(('Label',))

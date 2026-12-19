@@ -53,5 +53,8 @@ class OverlayOwnerTests(TestCase):
     def test_shutdown_queues_property_cleanup_and_does_not_touch_gui(self):
         self.owner.close()
         self.controls.removeControl.assert_not_called()
-        self.assertEqual(self.core.executebuiltin.call_count, 2)
+        self.assertEqual([call.args[0] for call in self.core.executebuiltin.call_args_list], [
+            "ClearProperty(local.tiredeye.generation,home)",
+            "ClearProperty(local.tiredeye.active,home)",
+        ])
         self.assertFalse(Path(self.owner.directory).exists())
