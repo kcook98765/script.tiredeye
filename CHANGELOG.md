@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.6~local8 (local candidate)
+## 0.1.6 Alpha
 
 - Offer four corner and four edge-center presets, plus Default (by view).
 - Remove experimental manual placement. Upgrades keep the selected preset, lens and idle-icon preferences. Earlier position records stay in the profile for rollback.
