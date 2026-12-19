@@ -38,7 +38,7 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ## Install
 
-**TiredEye 0.1.5 Alpha** uses one package for Kodi 19 Matrix, 20 Nexus, 21 Omega, and 22 Piers RC2. No separate Python install or OS-specific steps are needed.
+**TiredEye 0.1.6 Alpha** uses one package for Kodi 19 Matrix, 20 Nexus, 21 Omega, and 22 Piers RC2. No separate Python install or OS-specific steps are needed.
 
 ### Recommended: kcook-lab-repo
 
@@ -48,7 +48,7 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ### Alternative: GitHub release ZIP
 
-1. Download `script.tiredeye-0.1.5.zip` under **Assets** on the [0.1.5 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.5-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
+1. Download `script.tiredeye-0.1.6.zip` under **Assets** on the [0.1.6 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.6-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
 2. In Kodi, choose **Add-ons → Install from zip file**, then select the ZIP without extracting it. Review Kodi's **Unknown sources** warning if prompted. Keep the official Kodi Add-on repository enabled for the image library dependency.
 3. To update a ZIP-only install manually, install the newer release ZIP.
 
@@ -60,13 +60,13 @@ Open Movies, TV shows, or Music. Move to an item and pause. The magnifier expand
 
 To switch the lens off or back on, run **Program add-ons → TiredEye** or use **Configure → Enable TiredEye**. If you still have **Focus Lens (Test)** running, turn that prototype off to avoid two overlays. TiredEye has a separate add-on ID and does not replace or import the prototype.
 
-### Position presets and quick toggle in the local 0.1.6 candidate
+### Position presets and quick toggle
 
 Open **Configure → Overlay position → Position preset** and save with **OK**. **Default (by view)** uses TiredEye's built-in placement for the view. Choose any of the four corners or **Top center**, **Left center**, **Right center** or **Bottom center** to align both the magnifier and reading card.
 
 **Context → Toggle TiredEye** is available in Kodi's native item menus that include add-on actions, such as standard Videos and Music lists. Availability can vary across Home widgets, Favourites and skin-specific menus.
 
-This candidate uses presets only. If you tried experimental manual placement, TiredEye uses your saved preset or **Default (by view)**. Earlier position records stay in your profile for rollback. Saved lens and icon preferences carry forward.
+This release uses presets only. If you tried experimental manual placement, TiredEye uses your saved preset or **Default (by view)**. Earlier position records stay in your profile for rollback. Saved lens and icon preferences carry forward.
 
 ### Optional keyboard or remote shortcut
 
@@ -88,7 +88,7 @@ For a remote, bind the same `RunScript(script.tiredeye,toggle)` action to a spar
 
 Disable or uninstall TiredEye in Kodi to remove its Context entries. To return to 0.1.5, install the original release ZIP. If your Kodi build requires an uninstall before a downgrade and asks whether to remove add-on data, keep the data to retain your preferences. Remove any optional shortcut you added.
 
-Disposable Kodi 19–22 tests passed for presets, standard list navigation, and upgrade from 0.1.5 followed by restart and uninstall. Kodi 20 crashed once during the fresh test; the exact rerun passed, and the cause remains unconfirmed. The exact candidate has not been verified with a physical remote, Aura or other skin-specific menus, or the Favourites/Home launch paths. If you installed the private Local7 prototype, disable it before upgrading, then re-enable TiredEye.
+Disposable Kodi 19–22 tests passed for presets, standard list navigation, and upgrade from 0.1.5 followed by restart and uninstall. Kodi 20 crashed once during the fresh test; the exact rerun passed, and the cause remains unconfirmed. This release has not been verified with a physical remote, Aura or other skin-specific menus, or the Favourites/Home launch paths. If you installed the private Local7 prototype, disable it before upgrading, then re-enable TiredEye.
 
 ## Configure
 
