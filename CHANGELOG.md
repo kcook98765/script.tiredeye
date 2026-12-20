@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 Alpha
+
+- Add 90% and 75% reading sizes for closer viewing. Both scale the text and the whole card. The 100% default and all existing size choices are unchanged.
+
 ## 0.1.6 Alpha
 
 - Offer four corner and four edge-center presets, plus Default (by view).

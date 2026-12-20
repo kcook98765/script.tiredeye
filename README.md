@@ -38,7 +38,7 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ## Install
 
-**TiredEye 0.1.6 Alpha** uses one package for Kodi 19 Matrix, 20 Nexus, 21 Omega, and 22 Piers RC2. No separate Python install or OS-specific steps are needed.
+**TiredEye 0.1.7 Alpha** uses one package for Kodi 19 Matrix, 20 Nexus, 21 Omega, and 22 Piers RC2. No separate Python install or OS-specific steps are needed.
 
 ### Recommended: kcook-lab-repo
 
@@ -48,7 +48,7 @@ These screenshots show the movie, TV, music, and navigation views, including Aur
 
 ### Alternative: GitHub release ZIP
 
-1. Download `script.tiredeye-0.1.6.zip` under **Assets** on the [0.1.6 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.6-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
+1. Download `script.tiredeye-0.1.7.zip` under **Assets** on the [0.1.7 Alpha release](https://github.com/kcook98765/script.tiredeye/releases/tag/v0.1.7-alpha). Do not use GitHub's auto-generated **Source code (zip)**.
 2. In Kodi, choose **Add-ons → Install from zip file**, then select the ZIP without extracting it. Review Kodi's **Unknown sources** warning if prompted. Keep the official Kodi Add-on repository enabled for the image library dependency.
 3. To update a ZIP-only install manually, install the newer release ZIP.
 
