@@ -9,6 +9,12 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
+try:
+    import PIL
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:
+    Image = None
+
 ADDON = Path(__file__).resolve().parents[1] / "script.tiredeye"
 sys.path.insert(0, str(ADDON))
 
@@ -140,6 +146,98 @@ class ControlsTests(TestCase):
             setting = settings.find(f".//setting[@id='{key}']")
             self.assertEqual((setting.get("type"), setting.get("default")), ("bool", "true"))
 
+    def test_reading_size_keeps_existing_enum_indices_and_default(self):
+        settings = importlib.import_module("resources.lib.settings")
+        xml = ET.parse(ADDON / "resources/settings.xml").find(".//setting[@id='text_size']")
+        self.assertEqual(xml.get("default"), "0")
+        self.assertEqual(xml.get("lvalues").split("|"), [str(i) for i in
+                         (32009, 32010, 32011, 32012, 32078, 32079)])
+        for index, percent in enumerate((100, 125, 150, 175, 90, 75)):
+            self.preferences["text_size"] = index
+            self.assertEqual(settings.size(), percent)
+        for index in (-1, 6, 99):
+            self.preferences["text_size"] = index
+            self.assertEqual(settings.size(), 100)
+
+    def test_compact_focus_modes_and_menu_fallback(self):
+        selection = importlib.import_module("resources.lib.selection")
+        self.preferences["text_size"] = 5
+        window = self.gui.Window.return_value
+        window.getFocus.side_effect = ListControl
+        self.labels.update({"ListItem.DBType": "movie", "ListItem.Year": "2032"})
+        self.assertEqual(selection.focus()[2:4], ("title", "A Map of Stars"))
+        self.labels["ListItem.Plot"] = "A generated plot with enough words to wrap."
+        self.assertEqual(selection.focus()[2:], (
+            "generic", "A Map of Stars", self.labels["ListItem.Plot"], ("Off", 0), 75, "2032"))
+        window.getFocus.side_effect = None
+        self.assertIsNone(selection.focus())
+        self.gui.getCurrentWindowDialogId.return_value = 10106
+        self.assertIsNone(selection.focus())
+        self.gui.getCurrentWindowDialogId.return_value = 12003
+        window.getFocusId.return_value = 138
+        self.assertEqual(selection.focus()[2], "plot")
+        window.getFocusId.return_value = 8
+        for response, title in (('{"result":{"currentcontrol":{"label":"Cast ()"}}}', "Cast"),
+                                ('{"result":{}}', "Movie Info")):
+            self.core.executeJSONRPC = Mock(return_value=response)
+            self.assertEqual(selection.focus()[2:], ("control", title, "", ("Off", 0), 75, ""))
+
+    def test_compact_cards_scale_full_pillow_texture_at_each_anchor(self):
+        if Image is None:
+            self.skipTest("Requires the Pillow dependency bundled by Kodi")
+        overlay = importlib.import_module("resources.lib.overlay")
+        self.core.getSkinDir = lambda: "skin.other"
+        self.gui.ControlImage = Mock()
+        title = "Synthetic title with many words for testing the reading card"
+        plot = " ".join(["Crème brûlée, an exceptionallylongunbrokenword" * 2] * 12)
+        modes = ((10025, "title", (1268, 132, 610, 310)),
+                 (10025, "generic", (1268, 132, 610, 490)),
+                 (12003, "plot", (34, 165, 575, 505)),
+                 (12003, "control", (1350, 36, 534, 151)))
+        with patch.dict(sys.modules, PIL=PIL), patch.multiple(
+            overlay, Image=Image, ImageDraw=ImageDraw, ImageFont=ImageFont
+        ):
+            for wid, mode, original in modes:
+                x0, y0, bw, bh = original
+                window = Mock()
+                window.getWidth.return_value, window.getHeight.return_value = 1920, 1080
+                state = (wid, 0, mode, title, plot, ("Fast", 1050), 100, "2032 · Demo" if mode != "control" else "")
+                baseline = overlay.Panel(window, state, self.profile)
+                self.addCleanup(baseline.close)
+                expected_image = baseline.prev.read_bytes()
+                for percent in (90, 75):
+                    w, h = round(bw * percent / 100), round(bh * percent / 100)
+                    reference = (
+                        (x0 if mode == "plot" else x0 + bw - w, y0),
+                        (42, 44), (1878 - w, 44), (42, 1036 - h), (1878 - w, 1036 - h),
+                        (round((1920 - w) / 2), 44), (42, round((1080 - h) / 2)),
+                        (1878 - w, round((1080 - h) / 2)), (round((1920 - w) / 2), 1036 - h),
+                    )
+                    for width, height in ((1280, 720), (1920, 1080), (3840, 2160)):
+                        window.getWidth.return_value, window.getHeight.return_value = width, height
+                        for anchor, (x, y) in enumerate(reference):
+                            with self.subTest(mode=mode, percent=percent, display=(width, height), anchor=anchor):
+                                panel = overlay.Panel(window, (*state[:6], percent, state[7]), self.profile, corner=anchor)
+                                try:
+                                    actual = self.gui.ControlImage.call_args.args[:4]
+                                    expected = tuple(round(value * ratio) for value, ratio in
+                                                     zip((x, y, w, h), (width/1920, height/1080)*2))
+                                    # Center presets round their safe area directly in skin coordinates.
+                                    for observed, target in zip(actual, expected):
+                                        self.assertAlmostEqual(observed, target, delta=1 if anchor >= 5 else 0)
+                                    self.assertEqual(panel.prev.read_bytes(), expected_image)
+                                    self.assertEqual((panel.visible, panel.line, panel.maxoffset, panel.can_scroll),
+                                                     (baseline.visible, baseline.line, baseline.maxoffset, baseline.can_scroll))
+                                    if panel.can_scroll:
+                                        now = panel.since + 2.5 + (panel.maxoffset + 1) * panel.ms / (panel.line * 1000)
+                                        with patch.object(overlay.time, "monotonic", return_value=now):
+                                            panel.tick(finish_scroll=True)
+                                        self.assertEqual(panel.offset, panel.maxoffset)
+                                        self.assertIsNotNone(panel.bottom_since)
+                                        self.assertNotEqual(panel.prev.read_bytes(), expected_image)
+                                finally:
+                                    panel.close()
+
     def test_manual_placement_runtime_files_are_absent(self):
         for relative in ("resources/lib/position_dialog.py", "resources/lib/placement_store.py",
                          "resources/skins/Default/1080i/TiredEyePosition.xml"):
@@ -160,7 +258,7 @@ class ControlsTests(TestCase):
 
     def test_renderer_survives_transient_typed_reads_and_draws_with_current_settings(self):
         runtime = importlib.import_module("resources.lib.runtime")
-        self.preferences.update(lens_enabled=True, list_speed=3, text_size=1)
+        self.preferences.update(lens_enabled=True, list_speed=3, text_size=4)
         recovering = {"overlay_corner", "lens_enabled", "list_speed", "text_size"}
 
         def read(key):
@@ -186,7 +284,7 @@ class ControlsTests(TestCase):
         self.assertEqual(recovering, set())
         self.assertEqual(backoff.call_count, 4)
         panel.assert_called_once()
-        self.assertEqual(panel.call_args.args[1][5:7], (("Fast", 1050), 125))
+        self.assertEqual(panel.call_args.args[1][5:7], (("Fast", 1050), 90))
         panel.return_value.tick.assert_called_once()
 
     def test_renderer_reports_persistent_and_unrelated_read_errors_privately(self):

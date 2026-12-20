@@ -36,7 +36,7 @@ msgid "Toggle Focus Lens"
 msgstr ""
 
 msgctxt "#32008"
-msgid "Lens text size"
+msgid "Lens reading size"
 msgstr ""
 
 msgctxt "#32009"
@@ -209,4 +209,12 @@ msgstr ""
 
 msgctxt "#32077"
 msgid "Diagnostics"
+msgstr ""
+
+msgctxt "#32078"
+msgid "90% (Smaller card)"
+msgstr ""
+
+msgctxt "#32079"
+msgid "75% (Compact card)"
 msgstr ""

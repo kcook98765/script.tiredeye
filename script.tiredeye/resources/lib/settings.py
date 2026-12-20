@@ -5,7 +5,8 @@ import xbmcaddon
 
 ADDON_ID='script.tiredeye'
 SCROLL={0:('Off',0),1:('Slow',2800),2:('Normal',1850),3:('Fast',1050)}
-SIZES=(100,125,150,175)
+# Append new presets so saved enum indices keep their meaning.
+SIZES=(100,125,150,175,90,75)
 TIMEOUTS=(0,5,10,15,20,25,30)
 ADDON=xbmcaddon.Addon(ADDON_ID)
 

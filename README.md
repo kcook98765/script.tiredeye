@@ -100,7 +100,7 @@ From Kodi’s add-on information screen, choose **Configure → General**. Tired
 - **Minimize the lens while navigating** makes the icon replace the card when you move. Turn it off if you prefer the card to stay expanded as selections change.
 - **Auto-minimize after reading** is off by default. Choose 5–30 seconds if you want the card to close and stay closed until your next input and pause.
 - **Finish scrolling before auto-minimize** is off by default. Turn it on to let overflowing text scroll once and keep the final lines visible for 3 seconds by default (**Pause after scrolling**: 1–10 seconds). The card then minimizes once the selected time has also passed. It still gets out of the way when you navigate. Short text, scrolling set to Off, and a disabled auto-minimize timer are unaffected.
-- **Text size** and the separate list and information scrolling speeds help you find a comfortable reading pace. Diagnostic event logging is optional and never logs media titles, plots or paths.
+- **Configure → General → Lens reading size** defaults to **100%**. Choose **90% (Smaller card)** or **75% (Compact card)** to shrink the text and the whole reading card together for closer viewing. The **125%**, **150%**, and **175%** settings enlarge the text within the standard card. List and Movie Info scrolling speeds are set separately. Diagnostic event logging is optional and never logs media titles, plots or paths.
 
 ## What it can show
 

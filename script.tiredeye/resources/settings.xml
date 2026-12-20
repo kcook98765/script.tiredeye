@@ -4,7 +4,7 @@
   <setting label="32075" type="lsep"/>
   <setting id="display_mode" label="32075" type="text" default="overlay" visible="false"/>
   <setting id="lens_enabled" label="32032" type="bool" default="true"/>
-  <setting id="text_size" label="32008" type="enum" lvalues="32009|32010|32011|32012" default="0"/>
+  <setting id="text_size" label="32008" type="enum" lvalues="32009|32010|32011|32012|32078|32079" default="0"/>
   <setting id="show_magnifier_icon" label="32042" type="bool" default="true"/>
   <setting id="settle_before_reading" label="32013" type="bool" default="true"/>
   <setting id="settle_delay" label="32014" type="enum" lvalues="32015|32016|32017|32018|32019" default="1"/>

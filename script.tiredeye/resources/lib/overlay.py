@@ -20,6 +20,16 @@ def card_rect(wid, mode):
         return (34,165,575,505)
     return (1268,132,610,310 if mode=='title' else 490)
 
+def compact_rect(rect, scale, *, align_left):
+    x, y, width, height = rect
+    compact_width = round(width * scale / 100)
+    compact_height = round(height * scale / 100)
+    # Default Movie Info plot sits on the left. Other default cards sit on
+    # the right. Fixed presets will position these dimensions separately.
+    if not align_left:
+        x += width - compact_width
+    return x, y, compact_width, compact_height
+
 def badge_bounds(w, corner):
     return bounds(w, corner_rect(BADGE_BOUNDS, corner), anchor=EDGE_CENTERS.get(corner))
 
@@ -71,7 +81,13 @@ class Panel:
         original=card_rect(wid,mode)
         _,_,bw,bh=original
         self.anchor=EDGE_CENTERS.get(corner)
-        rect=corner_rect(original,corner)
+        footprint=original
+        if scale<100:
+            # Scale the finished texture in Kodi so the text, border and
+            # padding shrink together without changing wrapping or scroll.
+            footprint=compact_rect(original,scale,align_left=wid==12003 and mode=='plot')
+            scale=100
+        rect=corner_rect(footprint,corner)
         self.end=bounds(w,rect,anchor=self.anchor)
         x,y,iw,ih=badge_bounds(w,corner)
         sw,sh=max(1,self.end[2]//9),max(1,self.end[3]//9)
